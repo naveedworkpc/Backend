@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace AmazonSellerApi.Models;
 
 public partial class ComponentImage
 {
-    public int ImageId { get; set; }
+    [Key] public int ImageId { get; set; }
 
     public int ComponentId { get; set; }
 

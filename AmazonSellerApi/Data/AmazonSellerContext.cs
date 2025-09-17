@@ -61,5 +61,13 @@ public class AmazonSellerContext : DbContext
             .HasOne(c => c.Category)
             .WithMany(cat => cat.Components)
             .HasForeignKey(c => c.CategoryId);
+
+        // SKU -> Seller relationship: use SellerKey (string) as the foreign key instead of an inferred SellerId
+        modelBuilder.Entity<SKU>()
+            .HasOne(s => s.Seller)
+            .WithMany(seller => seller.SKUs)
+            .HasForeignKey(s => s.SellerKey)
+            .HasPrincipalKey(seller => seller.SellerKey)
+            .HasConstraintName("FK_SKU_Seller_SellerKey");
     }
 }

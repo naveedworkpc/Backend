@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace AmazonSellerApi.Models;
 
 public partial class SchedularLog
 {
-    public int Id { get; set; }
+    [Key] public int Id { get; set; }
 
     public DateTime SceduledDate { get; set; }
 
