@@ -6,7 +6,6 @@ using System.Text;
 using AmazonSellerApi.Interfaces;
 using AmazonSellerApi.Services;
 using AmazonSellerApi.Repositories;
-using AmazonSellerApi.DTOs;
 using AmazonSellerApi.Models;
 using AutoMapper;
 
@@ -87,24 +86,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT Key is not configured")))
         };
     });
-
-var mapperConfig = new MapperConfiguration(cfg =>
-{
-    cfg.CreateMap<Category, CategoryDTO>();
-    cfg.CreateMap<Component, ComponentDTO>();
-    cfg.CreateMap<Seller, SellerDTO>();
-    cfg.CreateMap<UserDetail, UserDetailDTO>();
-    cfg.CreateMap<Task, TaskDTO>();
-    cfg.CreateMap<Batch, BatchDTO>();
-    cfg.CreateMap<Workflow, WorkflowDTO>();
-    cfg.CreateMap<Priority, PriorityDTO>();
-    cfg.CreateMap<SKUDetail, SKUDetailDTO>();
-    cfg.CreateMap<ComponentImage, ComponentImageDTO>();
-    cfg.CreateMap<ComponentBundle, ComponentBundleDTO>();
-}, new LoggerFactory());
-
-var mapper = mapperConfig.CreateMapper();
-builder.Services.AddSingleton(mapper);
 
 var app = builder.Build();
 
